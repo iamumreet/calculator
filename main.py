@@ -66,3 +66,16 @@ zero.grid (row =4, column = 2)
 equal.grid(row =6, column = 3)
 
 app.mainloop()
+def insert_data(name, role, email, phone):
+    myCur.execute(f"""
+                  INSERT INTO crew(name, role, email, phone)
+                  VALUES('{name}', '{role}', '{email}', '{phone}')""")
+conn.commit()
+print("Data inserted successfully")
+
+name = input("Enter name: ")
+role = input("Enter role: ")
+email = input("Enter email: ")
+phone = input("Enter phone: ")
+
+insert_data(name, role, email, phone)
